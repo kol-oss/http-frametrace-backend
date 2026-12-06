@@ -23,8 +23,15 @@ Key spec areas for backend work:
 - Architecture/NFRs/ADRs: `../http-frametrace-specs/docs/architecture/`
 - Engineering standards: `../http-frametrace-specs/docs/engineering/`
 
-## Repo-local instructions
+## Repo-local agentic config
 
-- This file is the entrypoint for repo-level agent instructions.
-- If this repo adds `.claude/rules/`, `.claude/skills/`, or `.claude/agents/`, those are repo-local and must complement (not override) canonical specs.
-- Keep repo-local rules focused on backend implementation concerns (structure, tooling, tests, code style, local dev). Product/contract decisions belong in `http-frametrace-specs`.
+- `.claude/rules/` — backend engineering rules (Go style, architecture, API/security/testing/infra). These complement, not override, canonical specs.
+- `.claude/skills/` — reusable workflows (feature delivery, spec delta, API/DB/queue/security work).
+- `.claude/agents/` — narrow reviewers/specialists (spec compliance, security, infra).
+- `.mcp.json` — project MCP config (Serena for semantic Go navigation/editing). Requires local Serena + Go toolchain/LSP.
+
+## Working conventions
+
+- Keep changes small and traceable to spec IDs.
+- Prefer standard Go toolchain (`gofmt`/`goimports`, `go test`, `go vet`); add project commands here when the codebase defines them.
+- Do not commit secrets or `.env` files; use environment variables / local secret stores.
