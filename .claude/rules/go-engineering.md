@@ -5,8 +5,10 @@
 - Use `MixedCaps`/`mixedCaps`; keep initialisms consistent (`ID`, `URL`, `HTTP`, `JSON`). Package names are short, lower-case, no underscores/plurals/util/common/helpers.
 - Prefer small, focused functions and explicit control flow. Keep the happy path unindented; handle errors first.
 - Name by role, not type noise. Keep local names short when scope is small (`ctx`, `id`, `err`).
-- Separate logical blocks inside functions with a blank line when it improves scanning (setup/guards, main action, result/cleanup). Do not add a blank line between every statement.
-- Put a blank line before a comment that introduces a new logical block. Comments that clarify the immediately next line may stay attached. Keep error checks close to the call they guard.
+- Separate logical blocks inside functions with a blank line when it improves scanning (setup/guards, main action, result assembly, return/cleanup). Do not add a blank line between every statement.
+- Do not put a blank line immediately after { or immediately before }; the first statement/comment in a block starts on the next line.
+- Put a blank line before a comment that introduces a new logical block. Do not add a blank line before a comment when it is the first line inside a block. Comments that clarify the immediately next line may stay attached.
+- Keep error checks close to the call they guard, but separate the guarded-call/error-check block from the next independent block with a blank line when it helps scanning.
 
 ## Errors and context
 - Return errors; do not `panic` for normal failures. Do not discard errors (`_`).
